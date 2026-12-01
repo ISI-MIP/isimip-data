@@ -1,4 +1,5 @@
 import json
+import re
 from collections import defaultdict
 from uuid import UUID
 
@@ -203,8 +204,12 @@ def resource(request, pk=None, doi=None):
     count = resource.datasets.count()
     datasets = resource.datasets.prefetch_related('links').order_by('path')[: settings.METADATA_RESOURCE_MAX_DATASETS]
 
-    doi_root = doi if references.get('IsNewVersionOf') is None else '.'.join(doi.split('.')[:-1])
-    versions = Resource.objects.using('metadata').filter(doi__startswith=doi_root).order_by('-version')
+    match = re.search(r'\b(10\.\d+/ISIMIP\.\d+)', doi)
+    if match:
+        doi_root = match.group(1)
+        versions = Resource.objects.using('metadata').filter(doi__startswith=doi_root).order_by('-created')
+    else:
+        versions = None
 
     return render(
         request,
