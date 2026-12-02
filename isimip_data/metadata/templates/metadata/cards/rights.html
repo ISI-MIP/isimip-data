@@ -11,7 +11,7 @@
 
         <div class="mt-1">
         {% for rights in rights_list %}
-            {% if rights.image_wide %}
+            {% if rights.image and rights.image_wide %}
             <div class="mb-2 rights-image">
                 <img src="{% static rights.image %}" alt="{{ rights.rights }}"/>
             </div>
@@ -20,7 +20,7 @@
                     {{ rights.rights }} <span class="text-nowrap">({{ rights.short }})</span>
                 </a>
             </div>
-            {% else %}
+            {% elif rights.image %}
             <div class="row align-items-center mb-2">
                 <div class="col-md-3 text-center mb-2 mb-md-0 rights-image">
                     <img src="{% static rights.image %}" alt="{{ rights.rights }}"/>
@@ -30,6 +30,12 @@
                         {{ rights.rights }} <span class="text-nowrap">({{ rights.short }})</span>
                     </a>
                 </div>
+            </div>
+            {% else %}
+            <div class="text-center text-md-start mb-2">
+                <a href="{{ rights.rights_uri }}">
+                    {{ rights.rights }} <span class="text-nowrap">({{ rights.short }})</span>
+                </a>
             </div>
             {% endif %}
         {% endfor %}

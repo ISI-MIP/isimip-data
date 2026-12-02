@@ -37,4 +37,25 @@ RIGHTS = {
         'image_wide': True,
         'color': 'warning',
     },
+    'PDDL': {
+        'rights': 'Open Data Commons Public Domain Dedication and License v1.0',
+        'rights_uri': 'https://opendatacommons.org/licenses/pddl/1-0/',
+        'short': 'ODC PDDL 1.0',
+        'image': None,
+        'color': 'primary',
+    },
+    'ODC-BY': {
+        'rights': 'Open Data Commons Attribution License v1.0',
+        'rights_uri': 'https://opendatacommons.org/licenses/by/1-0/',
+        'short': 'ODC-By 1.0',
+        'image': None,
+        'color': 'success',
+    },
+    'ODbL': {
+        'rights': 'Open Data Commons Open Database License v1.0',
+        'rights_uri': 'https://opendatacommons.org/licenses/odbl/1-0/',
+        'short': 'ODbL 1.0',
+        'image': None,
+        'color': 'warning',
+    },
 }
