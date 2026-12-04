@@ -28,10 +28,14 @@ const Resource = ({ resource, all }) => (
             ))
           }
         </div>
-        <div className="col-sm-4">
-          <a className="d-block doi-link" href={resource.doi_url} target="_blank" rel="noreferrer">
+        <div className="col-sm-4 d-flex align-items-start">
+          <a className="d-block doi-link me-auto" href={resource.doi_url} target="_blank" rel="noreferrer">
             {resource.doi_url}
           </a>
+          <button type="button" className="link copy-to-clipboard lh-1" title="Copy DOI to clipboard">
+            <span className="material-symbols-rounded material-symbols-rounded-sm symbols-copy">content_copy</span>
+            <code className="d-none">{resource.doi_url}</code>
+          </button>
         </div>
       </div>
       <div className="text-muted">

@@ -44,3 +44,9 @@
     --bs-spinner-height: 0.75rem;
     --bs-spinner-border-width: 0.1em;
 }
+
+.copy-to-clipboard {
+    .material-symbols-rounded {
+        transition: color 0.15s ease-in-out;
+    }
+}

@@ -35,6 +35,16 @@
                     <dl class="row">
                         <dt class="col-sm-3 text-right">DOI:</dt>
                         <dd class="col-sm-9">
+                            <button
+                                type="button"
+                                class="link copy-to-clipboard float-end ms-1 lh-1"
+                                title="Copy DOI to clipboard"
+                            >
+                                <span class="material-symbols-rounded material-symbols-rounded-sm symbols-copy">
+                                    content_copy
+                                </span>
+                                <code class="d-none">{{ resource.doi_url }}</code>
+                            </button>
                             <a href="{{ resource.doi_url }}" target="_blank">
                                 {{ resource.doi_url }}
                             </a>
@@ -72,10 +82,10 @@
                         <dt class="col-sm-3 text-right">Contact person:</dt>
                         <dd class="col-sm-9">
                             <ul class="list-unstyled mb-0">
-                                {% for contact_persion in resource.contact_persons %}
+                                {% for contact_person in resource.contact_persons %}
                                 <li>
-                                    {{ contact_persion.name }}
-                                    {% include 'metadata/snippets/name_identifier.html' with name=contact_persion %}
+                                    {{ contact_person.name }}
+                                    {% include 'metadata/snippets/name_identifier.html' with name=contact_person %}
                                 </li>
                                 {% endfor %}
                             </ul>
