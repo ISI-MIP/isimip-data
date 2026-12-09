@@ -198,6 +198,10 @@ NAVIGATION = [
         'href': 'https://www.isimip.org/outputdata/isimip-repository/',
     },
     {
+        'title': 'Policies',
+        'href': 'https://www.isimip.org/outputdata/isimip-repository/preservation-policy/',
+    },
+    {
         'title': 'Terms of Use',
         'href': TERMS_OF_USE_URL,
     },
